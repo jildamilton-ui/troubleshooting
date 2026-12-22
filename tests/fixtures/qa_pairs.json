@@ -1,0 +1,18 @@
+{
+  "P0101": {
+    "source_section": "ERR_06",
+    "safety_keywords": [
+      "고전압 시스템",
+      "에어백",
+      "CAN 통신"
+    ]
+  },
+  "C0031": {
+    "source_section": "ERR_06",
+    "safety_keywords": [
+      "고전압 시스템",
+      "에어백",
+      "CAN 통신"
+    ]
+  }
+}
