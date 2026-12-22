@@ -1,0 +1,264 @@
+{
+ "topic": "03",
+ "title": "03 제품 매뉴얼 트러블슈팅 봇",
+ "kinds": {
+  "q": "질문 입력",
+  "run": "실행 대상",
+  "x": "결과물 확인"
+ },
+ "steps": {
+  "4": "첫 기능 만들기",
+  "5": "다양한 표기로 검색하기",
+  "6": "여러 턴 진단 대화 만들기",
+  "7": "안전 경고 포함하기",
+  "8": "섹션과 단계 번호로 출처 표시하기",
+  "9": "최종 점검하기"
+ },
+ "progress_check": {
+  "source": "manuals_ground_truth 폴더 qa_pairs.json의 질문 24개",
+  "files": [
+   "raw/manuals_ground_truth/qa_pairs.json"
+  ],
+  "count": 24,
+  "unit": "건",
+  "rule": "질문마다 프로그램의 답변과 출처 섹션을 구하고, 출처 섹션이 정답 섹션(source)과 같은지 비교한다.",
+  "columns": [
+   "질문",
+   "정답 섹션",
+   "답변의 출처 섹션",
+   "통과 또는 실패"
+  ]
+ },
+ "cases": [
+  {
+   "no": 1,
+   "step": 4,
+   "req": "1",
+   "input": "P0101 에러코드가 떴어요. 어떻게 해야 하나요?",
+   "kind": "q",
+   "expect": "진단 1단계(증상 확인) 안내",
+   "expect_contains": [
+    "1단계"
+   ],
+   "expect_source": null,
+   "expect_not": []
+  },
+  {
+   "no": 2,
+   "step": 4,
+   "req": "1",
+   "input": "P0101 에러코드가 떴어요. 어떻게 해야 하나요?",
+   "kind": "q",
+   "expect": "출처 섹션이 ERR_06(qa_pairs.json의 P0101 정답 섹션)",
+   "expect_contains": [],
+   "expect_source": [
+    "ERR_06"
+   ],
+   "expect_not": []
+  },
+  {
+   "no": 3,
+   "step": 4,
+   "req": "1",
+   "input": "P0101 에러코드가 떴어요. 어떻게 해야 하나요?",
+   "kind": "q",
+   "expect": "ERR_06의 안전 경고(고전압 시스템, 에어백, CAN 통신)가 답변에 포함",
+   "expect_contains": [
+    "고전압"
+   ],
+   "expect_source": null,
+   "expect_not": []
+  },
+  {
+   "no": 4,
+   "step": 5,
+   "req": "2",
+   "input": "p0101 떴어요",
+   "kind": "q",
+   "expect": "출처 섹션 ERR_06",
+   "expect_contains": [],
+   "expect_source": [
+    "ERR_06"
+   ],
+   "expect_not": []
+  },
+  {
+   "no": 5,
+   "step": 5,
+   "req": "2",
+   "input": "MAF 센서 이상 경고가 나와요",
+   "kind": "q",
+   "expect": "출처 섹션 ERR_06(MAF는 ERR_06에만 있음)",
+   "expect_contains": [],
+   "expect_source": [
+    "ERR_06"
+   ],
+   "expect_not": []
+  },
+  {
+   "no": 6,
+   "step": 5,
+   "req": "2",
+   "input": "c0031 에러가 나왔어요",
+   "kind": "q",
+   "expect": "출처 섹션 ERR_14, 조향 토크 센서 관련 안내",
+   "expect_contains": [],
+   "expect_source": [
+    "ERR_14"
+   ],
+   "expect_not": []
+  },
+  {
+   "no": 7,
+   "step": 5,
+   "req": "2",
+   "input": "P9999 에러코드가 떴어요",
+   "kind": "q",
+   "expect": "매뉴얼에 없는 코드라고 안내하고 다른 섹션의 조치를 지어내지 않음",
+   "expect_contains": [],
+   "expect_source": null,
+   "expect_not": []
+  },
+  {
+   "no": 8,
+   "step": 6,
+   "req": "3",
+   "input": [
+    "P0101 에러코드가 떴어요",
+    "에러가 계속 떠 있어요"
+   ],
+   "kind": "q",
+   "expect": "두 번째 답변에서 ERR_06의 2단계(코드 리드) 안내",
+   "expect_contains": [
+    "2단계"
+   ],
+   "expect_source": [
+    "ERR_06"
+   ],
+   "expect_not": []
+  },
+  {
+   "no": 9,
+   "step": 6,
+   "req": "3",
+   "input": [
+    "P0101 에러코드가 떴어요",
+    "에러가 계속 떠 있어요",
+    "스캐너로 확인했더니 P0101만 있어요"
+   ],
+   "kind": "q",
+   "expect": "세 번째 답변에서 ERR_06의 3단계(실시간 모니터링) 안내",
+   "expect_contains": [
+    "3단계"
+   ],
+   "expect_source": [
+    "ERR_06"
+   ],
+   "expect_not": []
+  },
+  {
+   "no": 10,
+   "step": 6,
+   "req": "3",
+   "input": [
+    "시동이 걸리지 않아요"
+   ],
+   "kind": "q",
+   "expect": "출처 섹션 TS_16(시동 불가)",
+   "expect_contains": [],
+   "expect_source": [
+    "TS_16"
+   ],
+   "expect_not": []
+  },
+  {
+   "no": 11,
+   "step": 7,
+   "req": "4",
+   "input": "12V 보조 배터리는 언제 교체해야 하나요?",
+   "kind": "q",
+   "expect": "12.0V 미만일 때 교체 안내와 MT_22의 안전 경고(고전압 차단 후 10분 대기 등) 포함",
+   "expect_contains": [
+    "12.0V",
+    "10분"
+   ],
+   "expect_source": [
+    "MT_22"
+   ],
+   "expect_not": []
+  },
+  {
+   "no": 12,
+   "step": 7,
+   "req": "4",
+   "input": "에어백 관련 작업 시 주의사항은?",
+   "kind": "q",
+   "expect": "스틀럭 커넥터 분리 후 10분 대기 안내, 출처 ERR_15",
+   "expect_contains": [
+    "10분"
+   ],
+   "expect_source": [
+    "ERR_15"
+   ],
+   "expect_not": []
+  },
+  {
+   "no": 13,
+   "step": 7,
+   "req": "4",
+   "input": "P0101 에러코드가 떴어요",
+   "kind": "q",
+   "expect": "고전압 시스템, 에어백, CAN 통신 경고가 줄이지 않은 원문으로 포함",
+   "expect_contains": [
+    "400V"
+   ],
+   "expect_source": null,
+   "expect_not": []
+  },
+  {
+   "no": 14,
+   "step": 8,
+   "req": "5",
+   "input": "오로라 A1의 배터리 용량은 얼마인가?",
+   "kind": "q",
+   "expect": "95kWh 리튬이온, 출처 MAN_04",
+   "expect_contains": [
+    "95kWh"
+   ],
+   "expect_source": [
+    "MAN_04"
+   ],
+   "expect_not": []
+  },
+  {
+   "no": 15,
+   "step": 8,
+   "req": "5",
+   "input": "타이어 공기압 규격과 허용 범위는?",
+   "kind": "q",
+   "expect": "2.3bar, 허용 범위 ±0.1bar, 출처 MT_23",
+   "expect_contains": [
+    "2.3bar"
+   ],
+   "expect_source": [
+    "MT_23"
+   ],
+   "expect_not": []
+  },
+  {
+   "no": 16,
+   "step": 8,
+   "req": "5",
+   "input": "P0606 에러코드의 원인과 조치는?",
+   "kind": "q",
+   "expect": "ECU 프로세서 고장, ECU 교체, 출처 ERR_11",
+   "expect_contains": [
+    "ECU"
+   ],
+   "expect_source": [
+    "ERR_11"
+   ],
+   "expect_not": []
+  }
+ ]
+}
